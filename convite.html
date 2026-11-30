@@ -1,5 +1,274 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Secreto</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #3b4cca 0%, #1d2671 50%, #0f143a 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #222;
+    }
+    .pokedex-card {
+      background: #ffffff;
+      border: 4px solid #222222;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 4px #ffcb05;
+      max-width: 430px;
+      width: 100%;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+    /* Topo estilo Pokédex / Pokébola */
+    .header {
+      background: #ee1515;
+      color: #ffffff;
+      padding: 22px 20px 34px;
+      border-bottom: 6px solid #222222;
+      position: relative;
+    }
+    .pokedex-lights {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .light-big {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #80e5ff, #0095ff);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 8px rgba(0, 149, 255, 0.8);
+    }
+    .light-sm {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #222;
+    }
+    .l-red { background: #ff5959; }
+    .l-yellow { background: #ffcb05; }
+    .l-green { background: #51e863; }
 
+    .header h1 {
+      font-size: 23px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffcb05;
+      text-shadow: 2px 2px 0 #2a75bb, -1px -1px 0 #2a75bb, 1px -1px 0 #2a75bb, -1px 1px 0 #2a75bb;
+    }
+    .header p {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
 
+    /* Botão central da Pokébola dividindo o topo e o corpo */
+    .pokeball-center {
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border: 6px solid #222222;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -27px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .pokeball-inner {
+      width: 18px;
+      height: 18px;
+      background: #f0f0f0;
+      border: 3px solid #222222;
+      border-radius: 50%;
+    }
+
+    .content {
+      padding: 36px 22px 24px;
+    }
+    .saudacao {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 14px;
+    }
+    .saudacao strong {
+      color: #2a75bb;
+      font-weight: 800;
+    }
+
+    /* Tela verde estilo Game Boy / Pokédex */
+    .sorteado-box {
+      background: #e8f5e9;
+      border: 3px solid #222222;
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin: 14px 0;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .sorteado-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #2e7d32;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+    .sorteado-nome {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ee1515;
+      margin-top: 6px;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+    }
+
+    .secao {
+      text-align: left;
+      background: #f8f9fa;
+      border: 2px solid #dee2e6;
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 16px;
+    }
+    .secao h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #2a75bb;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .info-item {
+      font-size: 14px;
+      margin-bottom: 7px;
+      line-height: 1.4;
+      color: #333;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-item strong { color: #111; }
+
+    .desejos-lista { list-style: none; padding-left: 0; }
+    .desejos-lista li {
+      font-size: 14px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #ced4da;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #222;
+    }
+    .desejos-lista li:last-child { border-bottom: none; }
+
+    .footer {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      padding: 14px;
+      background: #ffcb05;
+      border-top: 3px solid #222222;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pokedex-card">
+    <div class="header">
+      <div class="pokedex-lights">
+        <div class="light-big"></div>
+        <div class="light-sm l-red"></div>
+        <div class="light-sm l-yellow"></div>
+        <div class="light-sm l-green"></div>
+      </div>
+      <h1>Amigo Secreto</h1>
+
+      <div class="pokeball-center">
+        <div class="pokeball-inner"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <p class="saudacao"> <strong id="nome-tirador">Convidado</strong>, você tirou:</p>
+
+      <div class="sorteado-box">
+        <div class="sorteado-nome" id="nome-sorteado">Carregando...</div>
+      </div>
+
+      <!-- LISTA DE DESEJOS -->
+      <div class="secao">
+        <h2>🎒 Itens desejados</h2>
+        <ul class="desejos-lista" id="lista-desejos">
+          <li>Nenhuma preferência informada.</li>
+        </ul>
+      </div>
+
+      <!-- DETALHES DO GYM / EVENTO (EDITE AQUI) -->
+      <div class="secao">
+        <h2>🗺️ Informações</h2>
+        <div class="info-item"><strong>📅 Data:</strong> 19 de Dezembro (Sábado)</div>
+        <div class="info-item"><strong>⏰ Horário:</strong> 19h30</div>
+        <div class="info-item"><strong>📍 Local:</strong> Local, rua , bairro, numero</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      
+    </div>
+  </div>
+
+  <script>
+    // COLE AQUI A LINHA GERADA PELO PYTHON:
+    const COFRE = {"58ku5rsf": "ThoPEBdIU0R0VA4eF15TREVZGRQXSFNEeVEbEBdeU0RRXRgQXx0ARA8YMFdlFwEAQFUOVVMeHBRUVElZFVAlA1lZGFVUABwL9pkfHFYTAEQZGEkjVB4WS0VKDgZQHAcDFVQCA0cTAQ9UGjYI", "n19y0pjg": "FRNdHBJKSkUvQ00RRQJIS04TSRhCEUhdThN0GEQVHxRMHRlbVBUZAgReSlsKUDFFKVBLC1EWC0ca8pALXRkJBkwdGVtyHwSkxxFbupEDAwQBExVZEjoFAAERXRwQBAsFG11cEEIfSDoT", "opp6d9qv": "FFIUU0YDUVQuAglTCBtdVk0AEUQFG0tWTTQVW6eQBQQGH1IaRBsVExwVGlkXG0tWNFIgUxZfBBsKUBZaC0sQGk1cUBQyXB0XHFARRAtUstcbGRNXFxtdVk0mEVoBFAEECgMVWBBcURoGBgJXFlAQVDIN", "k3972tba": "EBFdUhBOQkMoUlBYEFhCQxtSS1YQTkJDL0ZLWvHXDUNHExtTVwcHCwRAGw0SL0AnBF1cF3AYFwQfXFZDWlZOQUl+XF5TB0IFAkVcRUYdBgAYExEDA11ATUsRel9dFw0NCkdcF1MZAxMMXBtqTw==", "jbg05dnl": "EUADVRdeTk4pBwTzmAgHDUhORxJFBRwNSFhHEn8BHAkHCwZDF0hOTg4HFFVfCx1OUEI8En4NGkwZCQ5eVgUcCUhORxJ3CwIfC0ITWUcFDQMGDUUcFUY+AAsME1EVFxsPHw4CXkEFTDEX", "kcz9nw96": "EEEeXExNGRQvAhRQCxsbGktBClgcFhsMS0E7SxcSVRRHQ1hdCwRcXAQQWANOLBtwBA0fGSwbTFMfDBVNBlUVFkkuH1APBBlSAhUfSxoeXVcYQ1INX14bGktBOVEBFFZaChcfGQ8aWEQMDFhkEw==", "evsvhfoy": "HlQXE0pcT1shEx61wRIdEApUX1ZKFg4LBFRJVkoiDhcMEx9UREZNHQAFFhwHFU1DRS1RNQkLBgoAAhJWGBQKDQRWWyIJC08+TFRfVkoqBg8XGVMSDUYJEAa11LXLCU8aDBMdAqvLCRAGF1FaSEQsGAsTEBdIEqzQFxsaFQlEMgQ=", "v0easozg": "DRIBBFFVWkUyRRcMsMwVRVoQRxESHRtFTBBHKBIdG0VaEEcFFhwfDRlDR1tTNFggF0IXABUOWhO1mRcMGgwbRVoQRyMcAbnOVlKmwAAGGQhUHEVDOQAdCFZUAEEHDhgSGlUMExxNJxo=", "zvsn29xs": "AVQXCxADWFEzFwEPEBVYUQoXAQ8QA1hRORcaARAVWFEeEwALWFYLUUBWKEx1WAoBGxASTkb60QEXHxAPEBVYUTgZHa2bGRqw2wUaDV0bVFNYPBwJXRkcFloCEgxHVR0aCBlRM08=", "8yxss4eg": "Q1scFlEORUVyHAoWHl0EFBpVWFEDVRcGGkNYUTJGEQ9NC1pfUxYBAkscEhwAFl9HY1soFgFSEApdWR4fHEYECxpVWFElUQkGS1kZARxZpsZMEBsSABZJRxovGR8WGRUVXQodHQdRRQtRDwoSAV0ERWUE", "u1f17mc5": "DhMCVBVXQxc+VBBYWU9PFVdBB0NWT1kVV32lnEEEAhdZEURVUh4GXxpCRAsXNkFzGl8DEXUBFlABXglFX09PFVd8A1hWHkNRHEcDQ0MEB1QGEU4FBkRBGVUTJVlYDgxZFEUDEVYAAkcSXkRsSg==", "oo4i92b5": "FE1QDBsIQhcjBkQMGx5CFx8ORggbCEIXIwZCAFgQThVNC1EaXFgNRk1VFDJkTw==", "g8shl8vp": "HBoXDU4CVlIr+94eBVlUXEcaAwkeWVRKRxoyBAlTVFxHGhcNH10cHxQaSUg3GjURClEADRhZVgAVXQcJTBAiEQoYNEFOFFZSK1EFGgMYEhVHXhoLr5+10wgYEAEJVgKzyl4aCw0aWlBFexIGCVsXUBP72hoBURURRWUO", "uw4swvov": "DlVQFlVMT1Q4FkAWAgVNWlVVRBIFF01MVVV6GhQZAxcGVRhTVRIKBRAdWwBVTE8tVzxdB1cFBB8bFFUBElRDVlc1Wx8EF08CHAVVEBgaAFRZVxYjGxcBAhRXRwYUAwMTGwNVUSoL", "l1m6nstr": "FxMJU0xJVFAiWA5ZAhIHUEART0YPARVQVhFPdQsQt98AWAwUQlNWFglCCFwBAFZITGpPfQcHVAEHWANVDwERUEART3QBHwcTTEUERA8QGx4DE0EWTCMYEwJFDBYdBhcHAFQDQg9RKQ8=", "8ambkpb1": "Q0MJB0lKQhNoABgOBFJOERoRDBAKUlgRGioIFAIeQB0YQwkHGBUIXktDV0IwUiFQVQgeBx8RQkFKBBkDS1g2UFVBKktJXEITdAgbEARQBlQYBwQBqNehkldBDgsOHhbylQcEAQpSThEaIgwMDhMDEUyixBAGGQFQGjwQ"};
+    
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const chave = window.location.hash.substring(1);
+        if (!chave || !COFRE[chave]) {
+          document.getElementById("nome-sorteado").innerText = "vazio";
+          return;
+        }
+
+        const binStr = atob(COFRE[chave]);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i) ^ chave.charCodeAt(i % chave.length);
+        }
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        const dados = JSON.parse(jsonStr);
+
+        document.getElementById("nome-tirador").innerText = dados.de;
+        document.getElementById("nome-sorteado").innerText = dados.para;
+
+        const ul = document.getElementById("lista-desejos");
+        if (dados.desejos && dados.desejos.length > 0) {
+          ul.innerHTML = "";
+          dados.desejos.forEach(item => {
+            const li = document.createElement("li");
+            li.innerText = "⭐ " + item;
+            ul.appendChild(li);
+          });
+        }
+      } catch (e) {
+        document.getElementById("nome-sorteado").innerText = "Erro ao abrir";
+      }
+    });
+  </script>
+
+</body>
 </html>
